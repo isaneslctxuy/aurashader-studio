@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraShader Studio (墨韵) — WebGL/GLSL Ink-Wash &amp; Optical Shader Generator</title>
+  <meta name="description" content="Craft real-time WebGL/GLSL ink-wash, mineral landscape, optical glass, and celadon glaze backgrounds. Export 4K PNGs, 60fps WebM video loops, and <4KB zero-dependency React/HTML components." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal">墨韵</div>
+      <div>
+        <div class="b-name">AuraShader Studio</div>
+        <div class="b-sub">Procedural WebGL / GLSL Studio · 4K Stills · WebM · &lt;4KB React Export</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="btn btn-ghost" id="btnToggleOverlay">Hero Preview: OFF</button>
+      <button class="btn btn-ghost" id="btnPlayPause">Pause</button>
+      <button class="btn btn-ghost" id="btnLicense">Activate Key</button>
+      <a class="btn btn-accent" id="btnUpgrade" href="https://www.creem.io/product/prod_2JkM77MZhJ52JugFOie0N6" target="_blank" rel="noopener">Unlock Pro · $29</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-hd"><span>1. Procedural Shader Engine</span><span class="tag">GLSL 60FPS</span></div>
+        <div class="shader-grid" id="shaderGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-hd"><span>2. Mineral &amp; Optical Palettes</span></div>
+        <div class="palette-row" id="paletteRow"></div>
+        <div class="color-pickers">
+          <label><span>Base</span><input type="color" id="col0" /></label>
+          <label><span>Mid</span><input type="color" id="col1" /></label>
+          <label><span>Deep</span><input type="color" id="col2" /></label>
+          <label><span>Accent</span><input type="color" id="col3" /></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-hd"><span>3. Physics &amp; Texture Uniforms</span></div>
+        <div class="slider-row">
+          <div class="sl-top"><span>Spatial Scale</span><strong id="valScale">2.20</strong></div>
+          <input type="range" id="rngScale" min="0.8" max="6.0" step="0.05" value="2.2" />
+        </div>
+        <div class="slider-row">
+          <div class="sl-top"><span>Motion Speed</span><strong id="valSpeed">0.35</strong></div>
+          <input type="range" id="rngSpeed" min="0.0" max="1.5" step="0.02" value="0.35" />
+        </div>
+        <div class="slider-row">
+          <div class="sl-top"><span>Domain Warp</span><strong id="valWarp">1.45</strong></div>
+          <input type="range" id="rngWarp" min="0.2" max="2.6" step="0.05" value="1.45" />
+        </div>
+        <div class="slider-row">
+          <div class="sl-top"><span>Paper / Film Grain</span><strong id="valGrain">0.055</strong></div>
+          <input type="range" id="rngGrain" min="0.0" max="0.14" step="0.005" value="0.055" />
+        </div>
+        <div class="slider-row">
+          <div class="sl-top"><span>Contrast</span><strong id="valContrast">1.15</strong></div>
+          <input type="range" id="rngContrast" min="0.6" max="2.0" step="0.05" value="1.15" />
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage-col">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="glCanvas"></canvas>
+        <div class="hero-overlay" id="heroOverlay" hidden>
+          <div class="ho-eyebrow">LIVE HERO TYPOGRAPHY PREVIEW</div>
+          <h1>Craft interfaces with physical depth.</h1>
+          <p>Move your cursor across the canvas to feel the subtle real-time GLSL domain warp.</p>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <div class="export-btns">
+          <button class="btn btn-primary" id="btnPng720">PNG 720p (Free)</button>
+          <button class="btn btn-accent" id="btnPng4k">4K Ultra-HD PNG <span class="pro">PRO</span></button>
+          <button class="btn btn-ghost" id="btnRecordWebm">Record 6s WebM <span class="pro">PRO</span></button>
+          <button class="btn btn-ghost" id="btnCopyReact">Copy React .tsx <span class="pro">PRO</span></button>
+          <button class="btn btn-ghost" id="btnDlHtml">Standalone HTML <span class="pro">PRO</span></button>
+          <button class="btn btn-ghost" id="btnCopyGlsl">Raw GLSL <span class="pro">PRO</span></button>
+        </div>
+        <div class="status-txt" id="statusTxt">GPU Ready · Move mouse over canvas for interactive warp</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="licenseModal" hidden>
+    <div class="modal-box">
+      <div class="modal-hd">
+        <h3>Unlock AuraShader Studio Pro ($29 One-Time)</h3>
+        <button class="m-close" id="btnCloseModal">×</button>
+      </div>
+      <p class="m-desc">Export <strong>3840×2160 4K PNGs</strong>, <strong>60fps WebM video loops</strong>, and <strong>&lt;4KB zero-dependency React / HTML / GLSL production code</strong> for unlimited commercial projects.</p>
+      <label class="m-fld"><span>Creem License Key</span><input type="text" id="inpKey" placeholder="Paste your Creem license key..." /></label>
+      <div class="m-msg" id="licenseMsg"></div>
+      <div class="m-act">
+        <a class="btn btn-accent" href="https://www.creem.io/product/prod_2JkM77MZhJ52JugFOie0N6" target="_blank" rel="noopener">Buy Lifetime Pro ($29) ↗</a>
+        <button class="btn btn-primary" id="btnVerifyKey">Verify &amp; Activate</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
