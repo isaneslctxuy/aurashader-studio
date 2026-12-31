@@ -1,0 +1,9 @@
+{
+  "name": "aurashader-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Real-time WebGL/GLSL ink-wash, mineral landscape, optical glass, and celadon glaze background studio with 4K PNG, 60fps WebM, and <4KB React/HTML component export.",
+  "scripts": {
+    "test": "node --test tests/shader.test.js"
+  }
+}
